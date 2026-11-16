@@ -2,7 +2,6 @@ package mrg.speedometer.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.ConfigHolder;
 import mrg.speedometer.util.ConfigScreenBuilder;
 import mrg.speedometer.util.ConfigValues;
@@ -11,7 +10,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class KeyBindsHandler {
     public static KeyBindsHandler INSTANCE;
@@ -26,14 +24,14 @@ public class KeyBindsHandler {
     private KeyBindsHandler() {
         openMenu = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "speedometer:button.open_menu",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_LEFT_BRACKET,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_LBRACKET,
                 CATEGORY
         ));
         toggleHUD = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "speedometer:button.toggle_hud",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_BRACKET,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_RBRACKET,
                 CATEGORY
         ));
 
